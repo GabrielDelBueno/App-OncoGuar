@@ -1,6 +1,7 @@
 package com.example.oncoguard
 
 import androidx.compose.runtime.Composable
+import androidx.core.splashscreen.SplashScreen
 import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -9,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 
 sealed class Screen(val route: String) {
     object Splash : Screen("splash")
+    object InicioScreen : Screen("inicio")
     object Home : Screen("home")
     object Inicio : Screen("inicio")
     object Login : Screen("login")
@@ -16,6 +18,7 @@ sealed class Screen(val route: String) {
     object ConfigScreen : Screen("ConfigScreen")
     object EditarPerfil: Screen("EditarPerfil")
     object Planos: Screen("Planos")
+    object ChatScreen: Screen("ChatScreen")
 }
 
 @Composable
@@ -31,7 +34,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
         composable(Screen.Home.route) {
             HomeScreen(navController)
         }
-        composable(Screen.Inicio.route) {
+        composable(Screen.InicioScreen.route) {
             InicioScreen(navController)
         }
         composable(Screen.Login.route) {
@@ -48,6 +51,9 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
         }
         composable(Screen.Planos.route) {
             PlanosScreen(navController)
+        }
+        composable(Screen.ChatScreen.route) {
+            ChatScreen(navController)
         }
     }
 }
